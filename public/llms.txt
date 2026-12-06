@@ -2,6 +2,10 @@
 
 > Synthique is an AI training-data company based in Casablanca, Morocco. It provides human-expert data for teams building AI models, with native coverage of Moroccan Darija, 50+ Arabic dialects and 15+ French variants.
 
+## About
+- Founded in Casablanca by Achraf Berrihi (https://www.linkedin.com/in/achraf-berrihi)
+- Team leads have delivered AI-data and LLM-evaluation work on programs run through Scale AI, SuperAnnotate, Snorkel AI and Uber AI Solutions (where team members worked, not client endorsements)
+
 ## Services
 - LLM evaluation & RLHF: preference ranking, rubric scoring, red-teaming, safety and instruction-following evaluation in Arabic dialects, French and English
 - Speech & audio: ASR transcription and QA, TTS scripts and recording, diarization, accent and code-switch tagging
@@ -18,6 +22,10 @@
 - Pilot batch of 100–500 items; standard 14-day delivery cycle
 - Quality targets: 95%+ QA acceptance, inter-annotator agreement ≥ 0.85 per dialect, 100% lead review
 - NDA, PII scrubbing, encrypted transfer, GDPR-aligned processing, Moroccan Law 09-08
+
+## Key pages
+- Home: https://synthique.xyz/
+- Privacy: https://synthique.xyz/privacy
 
 ## Contact
 - Website: https://synthique.xyz/
