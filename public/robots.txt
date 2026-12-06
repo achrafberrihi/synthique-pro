@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://synthique.xyz/sitemap.xml

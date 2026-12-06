@@ -112,7 +112,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
         <p style="color:#8886A8;margin:0 0 6px;">Message</p>
         <p style="margin:0;">${esc(lead.message).replace(/\n/g,'<br>')}</p>
       </div>
-      <p style="color:#3A3860;font-size:12px;margin-top:24px;">Synthique · Casablanca, Morocco</p>
+      <p style="color:#3A3860;font-size:12px;margin-top:24px;">Synthique · synthique.xyz · Casablanca, Morocco</p>
     </div>`;
 
   try {
