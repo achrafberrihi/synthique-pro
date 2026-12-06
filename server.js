@@ -32,6 +32,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 // ── Gmail transporter ─────────────────────────────────────────
 const transporter = nodemailer.createTransport({
   service: 'gmail',
+  connectionTimeout: 10000,
+  greetingTimeout: 10000,
+  socketTimeout: 15000,
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS   // Gmail App Password (16 chars)
@@ -115,18 +118,16 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
       <p style="color:#3A3860;font-size:12px;margin-top:24px;">Synthique · synthique.xyz · Casablanca, Morocco</p>
     </div>`;
 
-  try {
-    await transporter.sendMail({
+  // Send the notification in the background so the visitor gets an answer right away
+  transporter.sendMail({
       from    : `"Synthique Website" <${process.env.EMAIL_USER}>`,
       to      : process.env.EMAIL_TO || 'achraf-berrihi@hotmail.com',
       subject : `[Synthique] New inquiry: ${lead.interest} — ${lead.name}`.replace(/[\r\n]/g, ' ').slice(0, 200),
       replyTo : lead.email,
       html    : htmlBody
-    });
-    console.log(`✓ Email sent for lead ${lead.id}`);
-  } catch (e) {
-    console.warn(`⚠  Email not sent (${e.message}) — lead saved to leads.json`);
-  }
+    })
+    .then(() => console.log(`✓ Email sent for lead ${lead.id}`))
+    .catch((e) => console.warn(`⚠  Email not sent (${e.message}) — lead saved to leads.json`));
 
   console.log(`✓ Lead saved: ${lead.id} | ${lead.name} | ${lead.interest}`);
   res.json({ success: true, message: "Thank you! We'll respond within 24 hours.", ref: lead.id });

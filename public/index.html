@@ -191,7 +191,9 @@ Synthique</a>
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){s.style.color='#fca5a5';s.textContent='Please enter a valid email address.';return;}
     b.disabled=true; b.textContent='Sending…'; s.textContent='';
     try{
-      var r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      var ctl=new AbortController(); var tm=setTimeout(function(){ctl.abort();},15000);
+      var r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl.signal});
+      clearTimeout(tm);
       var j=await r.json();
       if(j.success){f.reset(); s.style.color='#86efac'; s.textContent='Thank you. We will reply within 24 hours (ref '+j.ref+').';}
       else{s.style.color='#fca5a5'; s.textContent=j.error||'Something went wrong. Email us at hello@synthique.xyz.';}
