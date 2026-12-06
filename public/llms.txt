@@ -1,4 +1,4 @@
-# Synthique
+# Synthique (Synthique AI)
 
 > Synthique is an AI training-data company based in Casablanca, Morocco. It provides human-expert data for teams building AI models, with native coverage of Moroccan Darija, 50+ Arabic dialects and 15+ French variants.
 
@@ -25,6 +25,9 @@
 
 ## Key pages
 - Home: https://synthique.xyz/
+- Darija AI training data: https://synthique.xyz/darija-ai-training-data
+- Arabic dialect AI training data: https://synthique.xyz/arabic-dialect-ai-training-data
+- Data annotation in Casablanca: https://synthique.xyz/data-annotation-casablanca
 - Privacy: https://synthique.xyz/privacy
 
 ## Contact
