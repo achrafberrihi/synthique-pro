@@ -205,7 +205,7 @@ def build(pg):
 <div class="box"><h2>Start with a pilot batch</h2><p>Tell us the data type, volume, dialects and timeline. We reply within 24 hours.</p><p><a class="cta" href="/#contact">Contact Synthique AI</a> &nbsp; <a href="mailto:hello@synthique.xyz">hello@synthique.xyz</a></p>
 <p class="rel">Related: {others}</p></div>
 </main>
-<footer><div class="w"><strong style="color:#fff">Synthique AI</strong><span>© 2026 · Casablanca, Morocco</span><a href="/">Home</a><a href="/privacy">Privacy</a><span>Last updated: <time datetime="{UPDATED}">December 6, 2026</time></span><a href="mailto:hello@synthique.xyz">hello@synthique.xyz</a><a href="https://www.linkedin.com/company/syntique-ai">LinkedIn</a></div></footer>
+<footer><div class="w"><strong style="color:#fff">Synthique AI</strong><span>© 2026 · Casablanca, Morocco</span><a href="/">Home</a><a href="/privacy">Privacy</a><span>Last updated: <time datetime="{UPDATED}">December 6, 2026</time></span><a href="mailto:hello@synthique.xyz">hello@synthique.xyz</a><a href="https://www.linkedin.com/company/synthique-ai">LinkedIn</a></div></footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "0f3ce0e1a7d84aac93772c4f915f9d79"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
