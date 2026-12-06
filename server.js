@@ -118,8 +118,32 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
       <p style="color:#3A3860;font-size:12px;margin-top:24px;">Synthique · synthique.xyz · Casablanca, Morocco</p>
     </div>`;
 
-  // Send the notification in the background so the visitor gets an answer right away
-  transporter.sendMail({
+  // Relay the lead by email through FormSubmit (no SMTP password needed).
+  // The first submission sends an activation email to LEAD_EMAIL; click "Activate" once.
+  const LEAD_EMAIL = process.env.LEAD_EMAIL || 'hello@synthique.xyz';
+  fetch(`https://formsubmit.co/ajax/${encodeURIComponent(LEAD_EMAIL)}`, {
+    method : 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body   : JSON.stringify({
+      _subject : `[Synthique] New inquiry: ${lead.interest} — ${lead.name}`.slice(0, 200),
+      _replyto : lead.email,
+      _template: 'table',
+      _captcha : 'false',
+      Reference: lead.id,
+      Name     : lead.name,
+      Email    : lead.email,
+      Company  : lead.company,
+      Interest : lead.interest,
+      Message  : lead.message
+    }),
+    signal: AbortSignal.timeout(15000)
+  })
+    .then(r => r.json().catch(() => ({})))
+    .then(j => console.log(`✓ FormSubmit relay for ${lead.id}: ${JSON.stringify(j).slice(0, 200)}`))
+    .catch(e => console.warn(`⚠  FormSubmit relay failed for ${lead.id}: ${e.message}`));
+
+  // Optional: Gmail SMTP as well, only when an app password is configured
+  if (process.env.EMAIL_USER && process.env.EMAIL_PASS) transporter.sendMail({
       from    : `"Synthique Website" <${process.env.EMAIL_USER}>`,
       to      : process.env.EMAIL_TO || 'achraf-berrihi@hotmail.com',
       subject : `[Synthique] New inquiry: ${lead.interest} — ${lead.name}`.replace(/[\r\n]/g, ' ').slice(0, 200),
