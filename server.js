@@ -10,11 +10,23 @@ const path       = require('path');
 const fs         = require('fs');
 
 const app  = express();
+app.set('trust proxy', 1); // Railway sits behind a proxy: needed for correct IPs and rate limiting
+
+// Escape user input before putting it in the notification email
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PORT = process.env.PORT || 3000;
 
 // ── Middleware ────────────────────────────────────────────────
 app.use(cors({ origin: process.env.SITE_URL || '*' }));
-app.use(express.json());
+app.use(express.json({ limit: '20kb' }));
+
+// Basic security headers
+app.use((req, res, next) => {
+  res.set('X-Content-Type-Options', 'nosniff');
+  res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.set('X-Frame-Options', 'SAMEORIGIN');
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ── Gmail transporter ─────────────────────────────────────────
@@ -59,6 +71,9 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
   if (!name?.trim() || !email?.trim() || !interest?.trim() || !message?.trim()) {
     return res.status(400).json({ success: false, error: 'name, email, interest and message are required.' });
   }
+  if (String(message).length > 5000 || String(name).length > 200) {
+    return res.status(400).json({ success: false, error: 'Message too long.' });
+  }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ success: false, error: 'Invalid email address.' });
   }
@@ -90,21 +105,22 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
           .map(([k,v]) => `
             <tr style="border-bottom:1px solid #18183A;">
               <td style="padding:10px 0;color:#8886A8;width:120px;">${k}</td>
-              <td style="padding:10px 0;font-weight:600;">${v}</td>
+              <td style="padding:10px 0;font-weight:600;">${esc(v)}</td>
             </tr>`).join('')}
       </table>
       <div style="margin-top:20px;padding:16px;background:#0F0F1E;border-radius:8px;border-left:3px solid #7C3AED;">
         <p style="color:#8886A8;margin:0 0 6px;">Message</p>
-        <p style="margin:0;">${lead.message.replace(/\n/g,'<br>')}</p>
+        <p style="margin:0;">${esc(lead.message).replace(/\n/g,'<br>')}</p>
       </div>
-      <p style="color:#3A3860;font-size:12px;margin-top:24px;">synthique.ai · Casablanca, Morocco</p>
+      <p style="color:#3A3860;font-size:12px;margin-top:24px;">Synthique · synthique.xyz · Casablanca, Morocco</p>
     </div>`;
 
   try {
     await transporter.sendMail({
       from    : `"Synthique Website" <${process.env.EMAIL_USER}>`,
       to      : process.env.EMAIL_TO || 'achraf-berrihi@hotmail.com',
-      subject : `[Synthique] New inquiry: ${lead.interest} — ${lead.name}`,
+      subject : `[Synthique] New inquiry: ${lead.interest} — ${lead.name}`.replace(/[\r\n]/g, ' ').slice(0, 200),
+      replyTo : lead.email,
       html    : htmlBody
     });
     console.log(`✓ Email sent for lead ${lead.id}`);
@@ -114,20 +130,6 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
 
   console.log(`✓ Lead saved: ${lead.id} | ${lead.name} | ${lead.interest}`);
   res.json({ success: true, message: "Thank you! We'll respond within 24 hours.", ref: lead.id });
-});
-
-// ── GET /api/stats ─────────────────────────────────────────────
-app.get('/api/stats', (req, res) => {
-  res.json({
-    units_per_month   : 20300,
-    specialists       : 107,
-    dialects          : 52,
-    quality_rate      : 96.4,
-    enterprise_clients: 5,
-    projects_delivered: 143,
-    avg_delivery_days : 13.2,
-    iaa_score         : 0.87
-  });
 });
 
 // ── GET /api/health ───────────────────────────────────────────
