@@ -123,7 +123,8 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
   const LEAD_EMAIL = process.env.LEAD_EMAIL || 'hello@synthique.xyz';
   fetch(`https://formsubmit.co/ajax/${encodeURIComponent(LEAD_EMAIL)}`, {
     method : 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json',
+               'Origin': process.env.SITE_URL || 'https://synthique.xyz', 'Referer': (process.env.SITE_URL || 'https://synthique.xyz') + '/' },
     body   : JSON.stringify({
       _subject : `[Synthique] New inquiry: ${lead.interest} — ${lead.name}`.slice(0, 200),
       _replyto : lead.email,
