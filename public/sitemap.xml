@@ -7,4 +7,8 @@
     <priority>1.0</priority>
     <image:image><image:loc>https://synthique.xyz/og-image.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://synthique.xyz/privacy</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
 </urlset>
