@@ -6,6 +6,7 @@ const express    = require('express');
 const cors       = require('cors');
 const nodemailer = require('nodemailer');
 const rateLimit  = require('express-rate-limit');
+const compression = require('compression');
 const path       = require('path');
 const fs         = require('fs');
 
@@ -25,9 +26,26 @@ app.use((req, res, next) => {
   res.set('X-Content-Type-Options', 'nosniff');
   res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.set('X-Frame-Options', 'SAMEORIGIN');
+  res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   next();
 });
-app.use(express.static(path.join(__dirname, 'public')));
+
+// Redirect www and any non-canonical host to https://synthique.xyz (one URL per page for SEO)
+app.use((req, res, next) => {
+  const host = (req.headers.host || '').toLowerCase();
+  if (host === 'www.synthique.xyz') return res.redirect(301, 'https://synthique.xyz' + req.originalUrl);
+  next();
+});
+
+app.use(compression());
+app.use(express.static(path.join(__dirname, 'public'), {
+  extensions: ['html'],
+  setHeaders: (res, filePath) => {
+    if (/\.(png|jpe?g|svg|webp|ico)$/.test(filePath)) res.set('Cache-Control', 'public, max-age=604800');
+    else if (/\.html$/.test(filePath)) res.set('Cache-Control', 'public, max-age=300');
+  }
+}));
 
 // ── Gmail transporter ─────────────────────────────────────────
 const transporter = nodemailer.createTransport({
@@ -164,7 +182,8 @@ app.get('/api/health', (req, res) => {
 });
 
 // ── SPA fallback ──────────────────────────────────────────────
-app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+// Unknown URLs get a real 404 (avoids soft-404 / duplicate-content issues in Google)
+app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
 
 app.listen(PORT, () => {
   console.log(`\n  🚀 Synthique running → http://localhost:${PORT}\n`);

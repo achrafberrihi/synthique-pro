@@ -1,0 +1,25 @@
+# Synthique
+
+> Synthique is an AI training-data company based in Casablanca, Morocco. It provides human-expert data for teams building AI models, with native coverage of Moroccan Darija, 50+ Arabic dialects and 15+ French variants.
+
+## Services
+- LLM evaluation & RLHF: preference ranking, rubric scoring, red-teaming, safety and instruction-following evaluation in Arabic dialects, French and English
+- Speech & audio: ASR transcription and QA, TTS scripts and recording, diarization, accent and code-switch tagging
+- Text & NLP: NER, intent, sentiment, Q&A, summarization and SFT/instruction data written natively in each dialect
+- Vision & moderation: bounding boxes, segmentation, LiDAR, OCR, multi-dialect AR/FR/EN content moderation
+
+## Languages
+- Maghrebi: Moroccan Darija, Algerian, Tunisian, Libyan, Hassaniya
+- Gulf: Khaliji, Hijazi, Najdi, Emirati, Qatari, Kuwaiti, Omani
+- Levant, Nile & Iraq: Syrian, Lebanese, Palestinian, Jordanian, Egyptian, Sudanese, Iraqi, MSA
+- French & code-switching: European, Maghrebi and African French, Arabizi, Darija + French
+
+## How projects work
+- Pilot batch of 100–500 items; standard 14-day delivery cycle
+- Quality targets: 95%+ QA acceptance, inter-annotator agreement ≥ 0.85 per dialect, 100% lead review
+- NDA, PII scrubbing, encrypted transfer, GDPR-aligned processing, Moroccan Law 09-08
+
+## Contact
+- Website: https://synthique.xyz/
+- Email: hello@synthique.xyz
+- LinkedIn: https://www.linkedin.com/company/syntique-ai
