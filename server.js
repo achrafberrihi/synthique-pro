@@ -25,7 +25,8 @@ app.use(express.json({ limit: '20kb' }));
 app.use((req, res, next) => {
   res.set('X-Content-Type-Options', 'nosniff');
   res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.set('X-Frame-Options', 'SAMEORIGIN');
+  if (req.path === '/social/relay.html') res.set('Content-Security-Policy', "frame-ancestors https://www.linkedin.com");
+  else res.set('X-Frame-Options', 'SAMEORIGIN');
   res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   next();
