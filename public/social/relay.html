@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>relay</title></head><body>
+<script>
+(async()=>{const files=['synthique-stats-1.jpg','synthique-stats-2.jpg','synthique-stats-3.jpg','synthique-stats-4.jpg','synthique-stats-5.jpg'];
+const out=[];for(const f of files){const b=await (await fetch('/social/'+f)).arrayBuffer();out.push({name:f,buf:b});}
+if(window.opener){window.opener.postMessage({type:'synthique-images',files:out},'https://www.linkedin.com');}
+document.body.textContent='sent '+out.length;})();
+</script></body></html>
