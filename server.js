@@ -186,6 +186,25 @@ app.get('/api/health', (req, res) => {
 // Unknown URLs get a real 404 (avoids soft-404 / duplicate-content issues in Google)
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`\n  🚀 Synthique running → http://localhost:${PORT}\n`);
+});
+
+// Social image relay over WebSocket (lets the LinkedIn composer pull our post images).
+// Read-only: it only sends the public files in public/social/*.jpg, only to linkedin.com pages.
+const { WebSocketServer } = require('ws');
+const wss = new WebSocketServer({ noServer: true });
+server.on('upgrade', (req, socket, head) => {
+  const origin = req.headers.origin || '';
+  if (!req.url.startsWith('/social-ws') || !/^https:\/\/([a-z0-9-]+\.)?linkedin\.com$/.test(origin)) { socket.destroy(); return; }
+  wss.handleUpgrade(req, socket, head, ws => {
+    const fs = require('fs');
+    const dir = path.join(__dirname, 'public', 'social');
+    for (const f of fs.readdirSync(dir).filter(n => /\.jpg$/.test(n)).sort()) {
+      ws.send(JSON.stringify({ name: f }));
+      ws.send(fs.readFileSync(path.join(dir, f)));
+    }
+    ws.send(JSON.stringify({ done: true }));
+    setTimeout(() => ws.close(), 1000);
+  });
 });
