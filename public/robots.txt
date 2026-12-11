@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /social/
 
 # AI answer engines and assistants are welcome (helps Synthique get cited)
 User-agent: GPTBot
