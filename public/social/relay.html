@@ -2,6 +2,6 @@
 <script>
 (async()=>{const files=['synthique-stats-1.jpg','synthique-stats-2.jpg','synthique-stats-3.jpg','synthique-stats-4.jpg','synthique-stats-5.jpg'];
 const out=[];for(const f of files){const b=await (await fetch('/social/'+f)).arrayBuffer();out.push({name:f,buf:b});}
-if(window.opener){window.opener.postMessage({type:'synthique-images',files:out},'https://www.linkedin.com');}
+const t=window.opener||(window.parent!==window?window.parent:null); if(t){t.postMessage({type:'synthique-images',files:out},'https://www.linkedin.com');}
 document.body.textContent='sent '+out.length;})();
 </script></body></html>
