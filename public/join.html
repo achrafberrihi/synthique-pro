@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Synthique: French Voice Recorders | Synthique</title>
+<meta name="description" content="Synthique is looking for native French speakers to record voice data for AI models. Remote, open to beginners. Apply in 2 minutes.">
+<link rel="canonical" href="https://synthique.xyz/join">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="We're hiring French voice recorders | Synthique">
+<meta property="og:description" content="Remote voice recording projects for AI. Native French speakers, beginners welcome.">
+<meta property="og:image" content="https://synthique.xyz/og-image.jpg">
+<meta property="og:url" content="https://synthique.xyz/join">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07070d;color:#e8e8f0;font-family:Inter,system-ui,sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:48px 20px 64px}
+a{color:#c4b5fd}h1{color:#fff;font-size:34px;line-height:1.2;margin:16px 0 8px}
+.lead{color:#c3c5d8;margin:0 0 20px}ul.perks{padding-left:20px;color:#c3c5d8;margin:0 0 28px}
+form{background:#0f0f1e;border:1px solid #1f1f3a;border-radius:14px;padding:24px}
+label{display:block;font-weight:600;color:#fff;margin:16px 0 6px;font-size:15px}label:first-child{margin-top:0}
+.opt{color:#8886a8;font-weight:400}
+input,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #2a2a4a;background:#07070d;color:#e8e8f0;font:inherit}
+input:focus,textarea:focus{outline:2px solid #7c3aed;border-color:#7c3aed}
+input[type=file]{padding:10px;background:#0b0b16}
+textarea{min-height:110px;resize:vertical}.hint{color:#8886a8;font-size:13px;margin-top:4px}
+button{margin-top:24px;width:100%;padding:14px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+button:hover{background:#6d28d9}.consent{color:#8886a8;font-size:13px;margin-top:14px}
+.thanks{display:none;background:#0f1e14;border:1px solid #1f4a2a;border-radius:14px;padding:24px;margin-bottom:20px}
+.thanks h2{margin:0 0 6px;color:#fff}:target.thanks{display:block}
+</style>
+</head><body><main>
+<p><a href="/">← Synthique</a></p>
+
+<div id="thanks" class="thanks"><h2>Thank you! 🎉</h2><p style="margin:0">Your application has been received. We'll get back to you by email.</p></div>
+
+<h1>We're hiring French voice recorders 🎙️</h1>
+<p class="lead">Synthique is looking for native French speakers to take part in voice recording projects used to train AI models.</p>
+<ul class="perks">
+<li>Fully remote: record from home</li>
+<li>Open to beginners and experienced profiles</li>
+<li>All you need is a decent microphone and a quiet space</li>
+</ul>
+
+<form action="https://formsubmit.co/hello@synthique.xyz" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="[Synthique] New French voice recorder application">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://synthique.xyz/join#thanks">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+<label for="name">Full name</label>
+<input id="name" name="Full name" required autocomplete="name">
+
+<label for="email">Email</label>
+<input id="email" type="email" name="email" required autocomplete="email">
+
+<label for="phone">Phone / WhatsApp</label>
+<input id="phone" type="tel" name="Phone" required autocomplete="tel" placeholder="+33 6 12 34 56 78">
+
+<label for="loc">Location (city, country)</label>
+<input id="loc" name="Location" required placeholder="Paris, France">
+
+<label for="exp">Experience <span class="opt">(voice recording, voice-over, data annotation…)</span></label>
+<textarea id="exp" name="Experience" placeholder="Tell us briefly about any relevant experience. Beginners welcome!"></textarea>
+
+<label for="cv">CV <span class="opt">(PDF or Word, max 5 MB)</span></label>
+<input id="cv" type="file" name="attachment" accept=".pdf,.doc,.docx" required>
+<div class="hint">No Google account needed.</div>
+
+<button type="submit">Apply now</button>
+<p class="consent">By applying, you agree that Synthique stores your details to review your application. See our <a href="/privacy">privacy policy</a>.</p>
+</form>
+</main>
+<script>
+document.getElementById('cv').addEventListener('change',function(){if(this.files[0]&&this.files[0].size>5*1024*1024){alert('Your CV is larger than 5 MB. Please upload a smaller file.');this.value='';}});
+</script>
+</body></html>
